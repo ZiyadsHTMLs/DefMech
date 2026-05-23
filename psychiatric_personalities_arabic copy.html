@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اضطرابات الشخصية النفسية</title>
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #0f1115;
+    color: #f1f1f1;
+    padding: 1rem;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 0;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: #f1f1f1;
+    font-size: 15px;
+    direction: rtl;
+    font-family: Arial, sans-serif;
+  }
+
+  .search-bar input::placeholder {
+    color: #888;
+  }
+
+  .cluster-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .tab {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+  }
+
+  .tab.active {
+    border: 2px solid;
+  }
+
+  .tab.A.active {
+    background: #10263d;
+    color: #7ec3ff;
+    border-color: #2d7ed6;
+  }
+
+  .tab.B.active {
+    background: #221d44;
+    color: #b5a8ff;
+    border-color: #6f61e8;
+  }
+
+  .tab.C.active {
+    background: #1d2a16;
+    color: #a9df7a;
+    border-color: #5f9b2f;
+  }
+
+  .tab.all.active {
+    background: #2a2d35;
+    color: #fff;
+    border-color: #666;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: #181b22;
+    border: 1px solid #2a2e38;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    border-color: #666;
+    transform: translateY(-2px);
+  }
+
+  .card.expanded {
+    border-width: 1.5px;
+  }
+
+  .card.A.expanded { border-color: #2d7ed6; }
+  .card.B.expanded { border-color: #6f61e8; }
+  .card.C.expanded { border-color: #5f9b2f; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .badge.A {
+    background: #10263d;
+    color: #7ec3ff;
+  }
+
+  .badge.B {
+    background: #221d44;
+    color: #b5a8ff;
+  }
+
+  .badge.C {
+    background: #1d2a16;
+    color: #a9df7a;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    flex: 1;
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    color: #9aa3af;
+    margin-top: 3px;
+  }
+
+  .arrow {
+    font-size: 13px;
+    color: #777;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .arrow.open {
+    transform: rotate(180deg);
+  }
+
+  .card-body {
+    margin-top: 12px;
+    border-top: 1px solid #2a2e38;
+    padding-top: 12px;
+    display: none;
+  }
+
+  .card-body.show {
+    display: block;
+  }
+
+  .section-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+    margin-top: 10px;
+  }
+
+  .section-label:first-child {
+    margin-top: 0;
+  }
+
+  .section-text {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.7;
+  }
+
+  .example-box {
+    background: #11141a;
+    border: 1px solid #2a2e38;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.7;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .kw {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #20242d;
+    color: #ccc;
+    border: 1px solid #333;
+  }
+
+  .no-results {
+    text-align: center;
+    color: #888;
+    padding: 2rem;
+    font-size: 14px;
+  }
+
+  .footer-credit {
+    text-align: center;
+    margin-top: 2rem;
+    color: #777;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<div class="footer-credit">
+  Humble project by Ziyad - R1
+</div>
+<body>
+<div class="container" dir="rtl">
+  <h1>اضطرابات الشخصية النفسية</h1>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن اضطراب..." oninput="render()" />
+  </div>
+  <div class="cluster-tabs">
+    <div class="tab all active" data-filter="all" onclick="setFilter('all',this)">الكل</div>
+    <div class="tab A" data-filter="A" onclick="setFilter('A',this)">A — الغريب / المنسحب</div>
+    <div class="tab B" data-filter="B" onclick="setFilter('B',this)">B — الدرامي / المتقلب</div>
+    <div class="tab C" data-filter="C" onclick="setFilter('C',this)">C — القلق / الخائف</div>
+  </div>
+  <div class="cards-grid" id="cardsContainer"></div>
+</div>
+
+<script>
+const data = [
+  {
+    cluster: "A",
+    name: "البارانويا (الشخصية المتشككة)",
+    en: "Paranoid",
+    keyword: ["شك مستمر", "عدم ثقة", "تفسير خاطئ"],
+    core: "شك مستمر وعدم ثقة بالآخرين دون سبب كافٍ. يعتقد أن الناس يريدون إيذاءه أو خداعه.",
+    example: "زوج يتهم زوجته بالخيانة رغم غياب أي دليل. في العمل يظن أن زملاءه يتآمرون ضده عند أي حديث جانبي.",
+    mcq: "مريض يرفض أي علاقة حميمة ويقول: 'الكل يريد الاستفادة مني' — البارانويا"
+  },
+  {
+    cluster: "A",
+    name: "الفُصامية (الانفصالية)",
+    en: "Schizoid",
+    keyword: ["عزلة اختيارية", "لا رغبة في علاقات", "بارد عاطفياً"],
+    core: "انسحاب اجتماعي تام، لا يرغب في صداقات ولا في علاقات عاطفية، يبدو بارداً لكنه لا يعاني من ذلك.",
+    example: "موظف يعيش وحيداً لسنوات، يرفض دعوات الخروج، لا يشعر بالوحدة، مكتفٍ بنفسه تماماً.",
+    mcq: "شاب لا أصدقاء له، لا يهتم بذلك، يقول: 'أفضل أن أكون بمفردي دائماً' — الفُصامية"
+  },
+  {
+    cluster: "A",
+    name: "الفُصامانية (شبه الفُصامية)",
+    en: "Schizotypal",
+    keyword: ["تفكير سحري", "سلوك غريب", "خوف اجتماعي"],
+    core: "أفكار وسلوكيات غريبة وشاذة، تفكير سحري، يؤمن بالخوارق، قلق اجتماعي مع رغبة في الانسحاب.",
+    example: "شخص يعتقد أن بإمكانه قراءة أفكار الآخرين، يتحدث بطريقة ملتوية وغريبة، يلبس ملابس غير مألوفة.",
+    mcq: "مريض يقول: 'أشعر أن التلفاز يتكلم معي شخصياً' مع سلوك غريب — الفُصامانية"
+  },
+  {
+    cluster: "B",
+    name: "النرجسية",
+    en: "Narcissistic",
+    keyword: ["تضخم الأنا", "انعدام التعاطف", "يحتاج إطراء"],
+    core: "شعور مبالغ بالتميز والأهمية، يستغل الآخرين، يفتقر للتعاطف، يحتاج إعجاباً مستمراً.",
+    example: "طبيب يعتقد أنه الأفضل دائماً، يحتقر الزملاء، يغضب إذا لم يُمدح، يتوقع معاملة خاصة.",
+    mcq: "رئيس يقول: 'أنا الوحيد القادر على حل هذه المشكلة' ولا يستمع لآراء فريقه — النرجسية"
+  },
+  {
+    cluster: "B",
+    name: "الحدية (البوردرلاين)",
+    en: "Borderline",
+    keyword: ["تقلب العلاقات", "خوف من الهجر", "إيذاء الذات"],
+    core: "علاقات غير مستقرة بين التقديس والكره، خوف شديد من الهجر، تقلب مزاجي، اندفاعية، قد يؤذي نفسه.",
+    example: "فتاة تقول لصديقتها 'أنتِ أعز الناس' ثم بعد يومين 'أكرهكِ وأتمنى لو لم تكوني في حياتي' عند أبسط خلاف.",
+    mcq: "مريضة تقطع علاقاتها وتعود إليها بشكل متكرر مع جروح على ذراعيها — الحدية"
+  },
+  {
+    cluster: "B",
+    name: "الهستيرية (الهيستريونية)",
+    en: "Histrionic",
+    keyword: ["مسرحية", "يبحث عن انتباه", "مبالغة عاطفية"],
+    core: "يبحث باستمرار عن أن يكون محور الاهتمام، مشاعر مبالغ فيها ومسرحية، سطحي عاطفياً، مغرٍ.",
+    example: "امرأة تبكي بشدة في موقف عادي، تلبس لافتاً دائماً، تقول 'لا أحد يهتم بي' إذا لم تكن مركز الحديث.",
+    mcq: "مريضة تغمى عليها في العيادة عند أول سؤال صعب — الهستيرية"
+  },
+  {
+    cluster: "B",
+    name: "السيكوباتية (المعادية للمجتمع)",
+    en: "Antisocial",
+    keyword: ["لا ضمير", "لا ندم", "ينتهك حقوق الآخرين"],
+    core: "يتجاهل حقوق الآخرين بشكل متكرر، يكذب ويغش دون ذنب، عدواني، لا يتعلم من العقاب.",
+    example: "شخص يحتال على الناس ويأخذ أموالهم ثم يضحك ولا يشعر بأي ذنب. سجل جنائي متكرر.",
+    mcq: "مريض يقول: 'الناس الضعفاء يستحقون أن يُخدعوا' ولا يشعر بالندم — السيكوباتية"
+  },
+  {
+    cluster: "C",
+    name: "الوسواسية القهرية (OCPD)",
+    en: "Obsessive-Compulsive",
+    keyword: ["كمالية", "جمود", "تحكم مفرط"],
+    core: "انشغال مفرط بالنظام والكمال والسيطرة على حساب المرونة والكفاءة والعلاقات الاجتماعية.",
+    example: "مدير يعيد كتابة تقرير 10 مرات لأنه 'غير مثالي'، يعجز عن تفويض أي مهمة، يضيع وقته في التفاصيل.",
+    mcq: "موظف يتأخر في تسليم كل عمل بسبب بحثه عن الكمال — OCPD (وليس OCD)"
+  },
+  {
+    cluster: "C",
+    name: "الاعتمادية (التبعية)",
+    en: "Dependent",
+    keyword: ["يعتمد على الغير", "لا يقرر لوحده", "خوف من الاستقلال"],
+    core: "حاجة مفرطة لأن يعتني به الآخرون، صعوبة في اتخاذ قرارات بسيطة بدون آخرين، خوف من الوحدة.",
+    example: "رجل في الأربعين لا يستطيع اختيار ملابسه بدون رأي زوجته، يبقى في علاقة مؤلمة خوفاً من أن يكون وحيداً.",
+    mcq: "مريضة تقول: 'لا أستطيع اتخاذ أي قرار بدون إذن زوجي' — الاعتمادية"
+  },
+  {
+    cluster: "C",
+    name: "التجنبية (الهروبية)",
+    en: "Avoidant",
+    keyword: ["خوف من النقد", "يتجنب الاجتماع", "يريد علاقات لكن يخاف"],
+    core: "يتجنب المواقف الاجتماعية خوفاً من الرفض والانتقاد، يريد علاقات لكن يخاف منها (عكس الفُصامية).",
+    example: "موظف يرفض الترقية خوفاً من الفشل أمام الآخرين، يتمنى الأصدقاء لكن لا يبادر خشية الرفض.",
+    mcq: "طالب يتغيب عن الفصل خوفاً من الإجابة الخاطئة أمام الزملاء — التجنبية"
+  }
+];
+
+let currentFilter = "all";
+let expanded = {};
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function toggle(i) {
+  expanded[i] = !expanded[i];
+  render();
+}
+
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const container = document.getElementById('cardsContainer');
+  const filtered = data.map((d,i) => ({...d, idx:i})).filter(d => {
+    const matchCluster = currentFilter === 'all' || d.cluster === currentFilter;
+    const matchQ = !q || d.name.includes(q) || d.en.toLowerCase().includes(q) || d.keyword.some(k => k.includes(q)) || d.core.includes(q);
+    return matchCluster && matchQ;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="no-results">لا توجد نتائج للبحث</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(d => {
+    const isOpen = expanded[d.idx];
+    return `<div class="card ${d.cluster} ${isOpen ? 'expanded' : ''}" onclick="toggle(${d.idx})">
+      <div class="card-header">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge ${d.cluster}">عنقود ${d.cluster}</span>
+            <span class="card-title">${d.name}</span>
+          </div>
+          <div class="card-subtitle">${d.en}</div>
+        </div>
+        <div class="arrow ${isOpen ? 'open' : ''}">▼</div>
+      </div>
+      <div class="card-body ${isOpen ? 'show' : ''}">
+        <div class="section-label">الكلمات المفتاحية</div>
+        <div class="keyword-row">${d.keyword.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+        <div class="section-label">الوصف الأساسي</div>
+        <div class="section-text">${d.core}</div>
+        <div class="section-label">مثال من الحياة</div>
+        <div class="example-box">${d.example}</div>
+        <div class="section-label">مثال للامتحان (MCQ)</div>
+        <div class="example-box" style="font-style:normal">${d.mcq}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
