@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آليات الدفاع النفسي</title>
+ <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #0f1115;
+    color: #f1f1f1;
+    padding: 1rem;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1rem 0;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #9aa3af;
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #2d333b;
+    background: #181b22;
+    color: #f1f1f1;
+    font-size: 15px;
+    direction: rtl;
+    font-family: Arial, sans-serif;
+    margin-bottom: 1rem;
+  }
+
+  .search-bar input::placeholder {
+    color: #777;
+  }
+
+  .level-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .tab {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    border: 2px solid;
+    font-weight: bold;
+  }
+
+  .tab.mature.active {
+    background: #16311d;
+    color: #8ee59b;
+    border-color: #3fa34d;
+  }
+
+  .tab.neurotic.active {
+    background: #3b2d0d;
+    color: #ffd56a;
+    border-color: #ffb300;
+  }
+
+  .tab.immature.active {
+    background: #3d1527;
+    color: #ff8ab5;
+    border-color: #e91e63;
+  }
+
+  .tab.all.active {
+    background: #1e293b;
+    color: #dbeafe;
+    border-color: #4f6fd6;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: #181b22;
+    border: 1px solid #2a2e38;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    transform: translateY(-2px);
+  }
+
+  .card.expanded.mature {
+    border: 2px solid #3fa34d;
+  }
+
+  .card.expanded.neurotic {
+    border: 2px solid #ffb300;
+  }
+
+  .card.expanded.immature {
+    border: 2px solid #e91e63;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .badge.mature {
+    background: #16311d;
+    color: #8ee59b;
+  }
+
+  .badge.neurotic {
+    background: #3b2d0d;
+    color: #ffd56a;
+  }
+
+  .badge.immature {
+    background: #3d1527;
+    color: #ff8ab5;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    flex: 1;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: #9aa3af;
+    margin-top: 3px;
+  }
+
+  .arrow {
+    font-size: 12px;
+    color: #777;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .arrow.open {
+    transform: rotate(180deg);
+  }
+
+  .card-body {
+    margin-top: 12px;
+    border-top: 1px solid #2a2e38;
+    padding-top: 12px;
+    display: none;
+  }
+
+  .card-body.show {
+    display: block;
+  }
+
+  .section-label {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 3px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-label:first-child {
+    margin-top: 0;
+  }
+
+  .section-text {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.75;
+  }
+
+  .example-box {
+    background: #11141a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.75;
+    margin-top: 4px;
+    border-right: 3px solid #444;
+  }
+
+  .example-box.mcq {
+    border-right-color: #4f6fd6;
+    background: #151c2f;
+    color: #dbeafe;
+    font-style: normal;
+  }
+
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .kw {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #20242d;
+    color: #ccc;
+    border: 1px solid #333;
+  }
+
+  .no-results {
+    text-align: center;
+    color: #888;
+    padding: 2rem;
+    font-size: 14px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+    justify-content: center;
+  }
+
+  .legend-item {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .legend-item.mature {
+    background: #16311d;
+    color: #8ee59b;
+  }
+
+  .legend-item.neurotic {
+    background: #3b2d0d;
+    color: #ffd56a;
+  }
+
+  .legend-item.immature {
+    background: #3d1527;
+    color: #ff8ab5;
+  }
+
+  .footer-credit {
+    text-align: center;
+    margin-top: 2rem;
+    color: #777;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<div class="footer-credit">
+  Humble project by Ziyad - R1
+</div>
+<body>
+<div class="container" dir="rtl">
+  <h1>🧠 آليات الدفاع النفسي</h1>
+  <p class="subtitle">اضغط على أي بطاقة لعرض التفاصيل والأمثلة</p>
+
+  <div class="legend">
+    <span class="legend-item mature">ناضجة — صحية ومفيدة</span>
+    <span class="legend-item neurotic">عصابية — شائعة لكن غير مثالية</span>
+    <span class="legend-item immature">غير ناضجة — مرضية وضارة</span>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن آلية دفاع..." oninput="render()" />
+  </div>
+
+  <div class="level-tabs">
+    <div class="tab all active" onclick="setFilter('all',this)">الكل</div>
+    <div class="tab mature"   onclick="setFilter('mature',this)">ناضجة</div>
+    <div class="tab neurotic" onclick="setFilter('neurotic',this)">عصابية</div>
+    <div class="tab immature" onclick="setFilter('immature',this)">غير ناضجة</div>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+</div>
+
+<script>
+const data = [
+  // ========== MATURE ==========
+  {
+    level: "mature",
+    levelAr: "ناضجة",
+    name: "التسامي",
+    en: "Sublimation",
+    keyword: ["تحويل الطاقة", "إبداع", "أكثر آلية صحية"],
+    core: "تحويل الدوافع والمشاعر غير المقبولة (كالعدوان أو الرغبة الجنسية) إلى سلوكيات مقبولة اجتماعياً ومفيدة. تُعدّ الآلية الأكثر نضجاً وصحة.",
+    example: "شخص يشعر بغضب شديد فيتحول لممارسة الملاكمة أو رياضة عنيفة. أو شخص يعاني من حزن يتحول لفنان أو كاتب.",
+    mcq: "طالب فاشل في دراسته يصبح لاعب كرة محترفاً ويصرف طاقته كلها في الرياضة — التسامي"
+  },
+  {
+    level: "mature",
+    levelAr: "ناضجة",
+    name: "الإيثار",
+    en: "Altruism",
+    keyword: ["مساعدة الآخرين", "تخفيف الذنب", "إيجابي"],
+    core: "تخفيف مشاعر الذنب أو القلق الداخلي عن طريق مساعدة الآخرين بصدق وإيجابية.",
+    example: "شخص كان مدمناً على المخدرات فيتطوع في مراكز إعادة التأهيل لمساعدة مدمنين آخرين.",
+    mcq: "طبيب يقضي إجازاته في مناطق الفقر لعلاج المرضى المحتاجين — الإيثار"
+  },
+  {
+    level: "mature",
+    levelAr: "ناضجة",
+    name: "الفكاهة",
+    en: "Humor",
+    keyword: ["ضحك على الألم", "تخفيف التوتر", "صحي"],
+    core: "استخدام الفكاهة للتعامل مع المواقف الصعبة والمؤلمة دون إنكارها، مما يخفف حدة التوتر.",
+    example: "مريض يُخبَر بتشخيص صعب فيقول بابتسامة: 'على الأقل عرفت مرضي بعد كل هذا الوقت!'",
+    mcq: "مريض يمزح مع الطاقم الطبي أثناء إجراء مؤلم لتخفيف توتره — الفكاهة"
+  },
+  {
+    level: "mature",
+    levelAr: "ناضجة",
+    name: "القمع الواعي",
+    en: "Suppression",
+    keyword: ["تأجيل واعٍ", "لاحقاً", "واعي"],
+    core: "تأجيل التعامل مع المشاعر المزعجة بشكل واعٍ ومتعمد حتى الوقت المناسب (عكس الكبت اللاواعي).",
+    example: "طبيب يتلقى خبراً سيئاً في حياته الشخصية لكنه يقرر واعياً: 'سأفكر في هذا بعد انتهاء الدوام'.",
+    mcq: "موظف يعلم أن زوجته مريضة لكنه يؤجل التفكير في الأمر لحين انتهاء الاجتماع المهم — القمع الواعي"
+  },
+  {
+    level: "mature",
+    levelAr: "ناضجة",
+    name: "التوقع",
+    en: "Anticipation",
+    keyword: ["التخطيط المسبق", "استعداد للألم", "واقعي"],
+    core: "التخطيط الواقعي والاستعداد المسبق للأحداث المؤلمة أو الصعبة المتوقعة.",
+    example: "مريض سيخضع لعملية جراحية يبحث عن المعلومات ويتحدث مع طبيبه ويرتب أموره مسبقاً.",
+    mcq: "شخص يعلم أن والده مريض بالسرطان فيبدأ بترتيب الأمور القانونية مبكراً — التوقع"
+  },
+
+  // ========== NEUROTIC ==========
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "الكبت",
+    en: "Repression",
+    keyword: ["نسيان لاواعٍ", "طمر المشاعر", "لاواعي"],
+    core: "طرد الأفكار والذكريات والمشاعر المؤلمة من الوعي إلى اللاوعي بشكل تلقائي غير إرادي.",
+    example: "شخص تعرض للإساءة في طفولته ولا يتذكر أي شيء عنها رغم أن أهله يتذكرون.",
+    mcq: "امرأة لا تتذكر حادث اغتصاب تعرضت له رغم وجود شهود — الكبت"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "الإزاحة",
+    en: "Displacement",
+    keyword: ["تحويل المشاعر", "هدف بديل", "كيس الرمل"],
+    core: "نقل المشاعر (خاصة الغضب) من مصدرها الحقيقي إلى هدف أكثر أماناً أو أقل تهديداً.",
+    example: "موظف يُعنَّف من مديره فيرجع إلى البيت ويصرخ على زوجته وأطفاله.",
+    mcq: "طالب رسب في الامتحان فعاد للبيت وضرب كلبه — الإزاحة"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "التكوين العكسي",
+    en: "Reaction Formation",
+    keyword: ["عكس المشاعر", "مبالغة في الضد", "ضد الرغبة"],
+    core: "التعبير عن مشاعر معاكسة تماماً للمشاعر الحقيقية المكبوتة، وغالباً بشكل مبالغ فيه.",
+    example: "شخص يكره جاره لكنه يتصرف معه بود مبالغ فيه وهدايا متكررة.",
+    mcq: "أم تكره طفلها لكنها تُظهر حماية مفرطة وخوفاً شديداً عليه — التكوين العكسي"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "العقلنة",
+    en: "Rationalization",
+    keyword: ["تبرير منطقي", "أعذار", "تبرير الفشل"],
+    core: "إيجاد أسباب منطقية ومقبولة لتبرير تصرفات أو مشاعر غير مقبولة في الحقيقة.",
+    example: "طالب رسب فيقول: 'الامتحان كان غير عادل والأستاذ يكرهني'، بدلاً من الاعتراف بعدم مذاكرته.",
+    mcq: "موظف طُرد من عمله فيقول: 'كنت أكبر من هذا المنصب أصلاً' — العقلنة"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "العزل العاطفي",
+    en: "Isolation of Affect",
+    keyword: ["فصل المشاعر", "حديث بارد عن الألم", "تقطع عاطفي"],
+    core: "الفصل بين الفكرة المؤلمة والمشاعر المرتبطة بها، فيتحدث الشخص عن أحداث مأساوية بشكل بارد وتحليلي.",
+    example: "شخص يحكي عن وفاة والدته بصوت هادئ وبدون دموع كأنه يقرأ تقريراً.",
+    mcq: "ناجٍ من حادث مروّع يصف التفاصيل بهدوء تام دون أي انفعال — العزل العاطفي"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "الإلغاء",
+    en: "Undoing",
+    keyword: ["محو الفعل", "كفارة", "تعويض"],
+    core: "القيام بفعل رمزي لـ'محو' أو التكفير عن فكرة أو فعل مرفوض.",
+    example: "شخص يشعر بذنب لأنه فكّر في إيذاء شخص ما فيشتري له هدية غالية.",
+    mcq: "رجل يشتم زوجته ثم يشتري لها باقة ورد كبيرة مباشرة — الإلغاء"
+  },
+  {
+    level: "neurotic",
+    levelAr: "عصابية",
+    name: "التراجع",
+    en: "Regression",
+    keyword: ["العودة لمرحلة سابقة", "سلوك طفولي", "تحت الضغط"],
+    core: "العودة إلى أنماط سلوكية من مراحل نمو سابقة عند مواجهة ضغط أو قلق شديد.",
+    example: "طفل في السابعة كان قد تركَ الحفاضات يعود لها بعد ولادة أخ جديد.",
+    mcq: "بالغ يبدأ بمص إبهامه ويبكي بشكل طفولي عند التعرض لضغط شديد — التراجع"
+  },
+
+  // ========== IMMATURE ==========
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "الإسقاط",
+    en: "Projection",
+    keyword: ["إلصاق صفاتك بالغير", "لا أنت بل هو", "شائع في البارانويا"],
+    core: "نسب مشاعر أو أفكار أو دوافع غير مقبولة في الذات إلى الآخرين بدلاً من الاعتراف بها.",
+    example: "شخص يكره زميله فيقول: 'هو الذي يكرهني ويتآمر علي!'",
+    mcq: "رجل يشعر بالجاذبية نحو امرأة أجنبية فيتهم زوجته بالخيانة — الإسقاط"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "الإنكار",
+    en: "Denial",
+    keyword: ["رفض الواقع", "لا يقبل الحقيقة", "أول رد فعل"],
+    core: "رفض الاعتراف بحقيقة مؤلمة أو مهددة كأنها لم تحدث.",
+    example: "أم تُخبَر بوفاة ابنها فتقول: 'لا، هذا مستحيل، هو بخير، يجب أن يكون هناك خطأ.'",
+    mcq: "مريض يُشخَّص بالسرطان ويقول: 'الأطباء مخطئون، أنا بصحة تامة' — الإنكار"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "الانشطار",
+    en: "Splitting",
+    keyword: ["أبيض أو أسود", "إما ملاك أو شيطان", "شائع في الحدية"],
+    core: "رؤية الأشياء والناس بشكل ثنائي متطرف: إما جيد كلياً أو سيء كلياً، دون رمادي.",
+    example: "مريضة حدية تقول عن طبيبها: 'أنت أفضل طبيب في العالم'، ثم في الزيارة التالية: 'أنت لا تفهم شيئاً وأنا أكرهك!'",
+    mcq: "مريض يقول عن ممرضة: 'هي ملاكي' ثم بعد يوم: 'هي شريرة وتريد إيذائي' — الانشطار"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "الإسقاط التعاطفي",
+    en: "Projective Identification",
+    keyword: ["إسقاط + استفزاز", "يجعلك تتصرف كما يتخيل", "معقد"],
+    core: "إسقاط مشاعر على الآخر ثم التصرف معه بطريقة تدفعه فعلاً ليتصرف كما أُسقط عليه.",
+    example: "شخص يعتقد أن الآخرين يريدون رفضه فيتصرف بعدوانية حتى يجعلهم فعلاً يرفضونه.",
+    mcq: "مريض يُسقط عدوانيته على الطاقم الطبي ثم يتصرف باستفزاز حتى يصبحوا عدوانيين معه — الإسقاط التعاطفي"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "السلبية العدوانية",
+    en: "Passive Aggression",
+    keyword: ["غضب مخفي", "تأخير متعمد", "لا يعترض صراحة"],
+    core: "التعبير عن العدوانية بطرق غير مباشرة كالتأخير والنسيان والمقاومة السلبية.",
+    example: "موظف غاضب من مديره يتعمد التأخر في إنجاز المهام دون أن يقول كلمة واحدة.",
+    mcq: "طالب يكره أستاذه فيسلم واجباته متأخراً دائماً دون سبب واضح — السلبية العدوانية"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "التجسيم / الجسدة",
+    en: "Somatization",
+    keyword: ["ألم جسدي من ضغط نفسي", "بلا سبب عضوي", "تحويل"],
+    core: "تحويل الضغوط النفسية والصراعات العاطفية إلى أعراض جسدية حقيقية دون وجود سبب عضوي.",
+    example: "طالب يشعر بصداع وآلام معدة شديدة قبل كل امتحان دون وجود مرض جسدي.",
+    mcq: "امرأة تعاني من شلل في يدها بعد مشادة مع زوجها ولا يوجد سبب عصبي — التجسيم"
+  },
+  {
+    level: "immature",
+    levelAr: "غير ناضجة",
+    name: "الانشقاق / التفارق",
+    en: "Dissociation",
+    keyword: ["انفصال عن الواقع", "حالة أخرى", "بعد الصدمة"],
+    core: "الانفصال عن الوعي أو الهوية أو البيئة المحيطة كاستجابة لصدمة أو قلق شديد.",
+    example: "شخص تعرض لحادث مروع يصف نفسه كأنه كان يشاهد الحدث من الخارج.",
+    mcq: "جندي بعد معركة لا يتذكر ما حدث ولا يعرف كيف وصل إلى المستشفى — الانشقاق"
+  }
+];
+
+let currentFilter = "all";
+let expanded = {};
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function toggle(i) {
+  expanded[i] = !expanded[i];
+  render();
+}
+
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const container = document.getElementById('cardsContainer');
+  const filtered = data.map((d,i) => ({...d, idx:i})).filter(d => {
+    const matchLevel = currentFilter === 'all' || d.level === currentFilter;
+    const matchQ = !q || d.name.includes(q) || d.en.toLowerCase().includes(q) || d.keyword.some(k => k.includes(q)) || d.core.includes(q);
+    return matchLevel && matchQ;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="no-results">لا توجد نتائج للبحث</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(d => {
+    const isOpen = expanded[d.idx];
+    return `<div class="card ${d.level} ${isOpen ? 'expanded' : ''}" onclick="toggle(${d.idx})">
+      <div class="card-header">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="badge ${d.level}">${d.levelAr}</span>
+            <span class="card-title">${d.name}</span>
+          </div>
+          <div class="card-subtitle">${d.en}</div>
+        </div>
+        <div class="arrow ${isOpen ? 'open' : ''}">▼</div>
+      </div>
+      <div class="card-body ${isOpen ? 'show' : ''}">
+        <div class="section-label">الكلمات المفتاحية</div>
+        <div class="keyword-row">${d.keyword.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+        <div class="section-label">الوصف الأساسي</div>
+        <div class="section-text">${d.core}</div>
+        <div class="section-label">مثال من الحياة</div>
+        <div class="example-box">${d.example}</div>
+        <div class="section-label">مثال للامتحان (MCQ)</div>
+        <div class="example-box mcq">${d.mcq}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
